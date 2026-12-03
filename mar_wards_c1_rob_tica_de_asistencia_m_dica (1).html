@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAR-WARDS C1 | Cuidado en cada lado, bienestar asegurado</title>
+    <!-- Tipografía moderna y legible -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS para diseño responsivo y utilidades -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        aeroBlue: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        },
+                        aeroGreen: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ==========================================================================
+           ESTILOS PERSONALIZADOS - ESTÉTICA FRUTIGER AERO SUTIL & BORDES RECTOS
+           ========================================================================== */
+        
+        /* Forzar bordes rectos en cuadros, botones e inputs según requerimiento */
+        .sharp-box,
+        button,
+        input,
+        select,
+        textarea {
+            border-radius: 0px !important;
+        }
+
+        /* Fondo principal fresco con degradado cielo/agua y retícula bio-tecnológica */
+        body {
+            background-color: #f8fcff;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        .aero-hero-bg {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 48%, #ecfdf5 100%);
+            position: relative;
+        }
+
+        /* Patrón sutil de nodos biológicos y digitales en el fondo */
+        .bio-tech-grid {
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(52, 211, 153, 0.14) 0%, transparent 45%),
+                linear-gradient(to right, rgba(2, 132, 199, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(2, 132, 199, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* Superficie tipo cristal limpio (Aero Glass sutil con borde recto) */
+        .aero-panel {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid #bae6fd;
+            box-shadow: 0 8px 24px -6px rgba(2, 132, 199, 0.08);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), 
+                        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.28s ease;
+        }
+
+        .aero-panel:hover {
+            transform: translateY(-4px);
+            border-color: #38bdf8;
+            box-shadow: 0 14px 30px -8px rgba(2, 132, 199, 0.15);
+        }
+
+        /* Botón azul con brillo superior estilo Aero sutil */
+        .btn-aero-blue {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            color: #ffffff;
+            border: 1px solid #0369a1;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 12px rgba(2, 132, 199, 0.22);
+            transition: all 0.22s ease;
+        }
+
+        .btn-aero-blue:hover {
+            background: linear-gradient(180deg, #7dd3fc 0%, #0369a1 100%);
+            transform: translateY(-2px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 18px rgba(2, 132, 199, 0.32);
+        }
+
+        .btn-aero-blue:active {
+            transform: translateY(0);
+        }
+
+        /* Botón secundario blanco/celeste */
+        .btn-aero-outline {
+            background: rgba(255, 255, 255, 0.9);
+            color: #0369a1;
+            border: 1px solid #38bdf8;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.08);
+            transition: all 0.22s ease;
+        }
+
+        .btn-aero-outline:hover {
+            background: #e0f2fe;
+            color: #0c4a6e;
+            transform: translateY(-2px);
+        }
+
+        /* Animación de flotación suave para el robot */
+        @keyframes floatRobot {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .robot-float {
+            animation: floatRobot 4.5s ease-in-out infinite;
+        }
+
+        /* Animación de pulso cardíaco en la pantalla del robot */
+        @keyframes ecgPulse {
+            0% { stroke-dashoffset: 180; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        .ecg-line {
+            stroke-dasharray: 180;
+            animation: ecgPulse 2.8s linear infinite;
+        }
+
+        /* Burbujas orgánicas sutiles en el fondo (conexión tecnología-biología) */
+        @keyframes driftBubble {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(12px, -16px) scale(1.04); }
+        }
+
+        .bio-orb {
+            animation: driftBubble 7s ease-in-out infinite;
+        }
+
+        /* Animación de aparición al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Indicador activo en el menú de navegación */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: #0284c7;
+            transition: width 0.25s ease;
+        }
+        .nav-link.active::after,
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hotspot interactivo sobre el diagrama del robot */
+        .hotspot-btn.active {
+            background-color: #0284c7;
+            color: #ffffff;
+            border-color: #0369a1;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-aeroBlue-200 selection:text-aeroBlue-700">
+
+    <!-- ==========================================================================
+         MENÚ DE NAVEGACIÓN SUPERIOR (5 SECCIONES EXACTAS)
+         ========================================================================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-aeroBlue-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logotipo MAR-WARDS C1 -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 bg-gradient-to-b from-aeroBlue-400 to-aeroBlue-600 border border-aeroBlue-700 flex items-center justify-center text-white shadow-sm">
+                        <!-- Icono minimalista de cruz médica + circuito -->
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/>
+                            <circle cx="12" cy="12" r="2" fill="#a7f3d0" stroke="none"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight text-slate-900 block leading-none">MAR-WARDS <span class="text-aeroBlue-600">C1</span></span>
+                        <span class="text-[11px] font-medium text-aeroGreen-600 tracking-wider uppercase">Robótica Médica</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de navegación (Escritorio) -->
+                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-700" aria-label="Navegación principal">
+                    <a href="#inicio" class="nav-link active hover:text-aeroBlue-600 py-1 transition-colors">Inicio</a>
+                    <a href="#sobre-nosotros" class="nav-link hover:text-aeroBlue-600 py-1 transition-colors">Sobre nosotros</a>
+                    <a href="#nuestro-robot" class="nav-link hover:text-aeroBlue-600 py-1 transition-colors">Nuestro robot</a>
+                    <a href="#funciones-innovacion" class="nav-link hover:text-aeroBlue-600 py-1 transition-colors">Funciones e innovación</a>
+                    <a href="#contactanos" class="btn-aero-blue px-4 py-2 text-sm font-semibold">Contáctanos</a>
+                </nav>
+
+                <!-- Botón menú móvil -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 border border-aeroBlue-200 bg-aeroBlue-50 text-aeroBlue-700 hover:bg-aeroBlue-100 focus:outline-none" aria-label="Abrir menú" aria-expanded="false">
+                    <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú desplegable móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-aeroBlue-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="#inicio" class="mobile-nav-link block px-3 py-2.5 text-base font-medium text-slate-800 hover:bg-aeroBlue-50 border-l-2 border-aeroBlue-600">Inicio</a>
+            <a href="#sobre-nosotros" class="mobile-nav-link block px-3 py-2.5 text-base font-medium text-slate-700 hover:bg-aeroBlue-50 border-l-2 border-transparent">Sobre nosotros</a>
+            <a href="#nuestro-robot" class="mobile-nav-link block px-3 py-2.5 text-base font-medium text-slate-700 hover:bg-aeroBlue-50 border-l-2 border-transparent">Nuestro robot</a>
+            <a href="#funciones-innovacion" class="mobile-nav-link block px-3 py-2.5 text-base font-medium text-slate-700 hover:bg-aeroBlue-50 border-l-2 border-transparent">Funciones e innovación</a>
+            <div class="pt-2">
+                <a href="#contactanos" class="mobile-nav-link btn-aero-blue block text-center px-4 py-2.5 text-base font-semibold">Contáctanos</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==========================================================================
+             SECCIÓN 1: INICIO (HERO)
+             ========================================================================== -->
+        <section id="inicio" class="aero-hero-bg bio-tech-grid border-b border-aeroBlue-200 relative overflow-hidden">
+            <!-- Esferas sutiles estilo Frutiger Aero (Tecnología + Biología) -->
+            <div class="bio-orb hidden sm:block absolute top-12 left-8 w-36 h-36 rounded-full bg-gradient-to-br from-white/80 via-aeroBlue-200/40 to-aeroGreen-200/40 border border-white/70 pointer-events-none"></div>
+            <div class="bio-orb hidden lg:block absolute bottom-10 right-1/3 w-24 h-24 rounded-full bg-gradient-to-tr from-aeroGreen-200/50 to-white/80 border border-white/80 pointer-events-none" style="animation-delay: 2s;"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-22 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                    
+                    <!-- Columna izquierda: Identidad, Eslogan y Llamados a la Acción -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-white/90 border border-aeroBlue-300 text-xs font-semibold text-aeroBlue-700 shadow-xs">
+                            <span class="w-2 h-2 bg-aeroGreen-500 inline-block"></span>
+                            EMPRENDIMIENTO DE ROBÓTICA ASISTENCIAL
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-tight">
+                            MAR-WARDS <span class="text-aeroBlue-600">C1</span>
+                        </h1>
+
+                        <!-- Eslogan destacado en cuadro de borde recto con acento verde suave -->
+                        <div class="bg-white/90 border-l-4 border-aeroGreen-500 border-t border-r border-b border-aeroBlue-200 p-4 sm:p-5 shadow-xs max-w-xl">
+                            <p class="text-lg sm:text-xl font-semibold text-aeroBlue-700 italic">
+                                «Cuidado en cada lado, bienestar asegurado»
+                            </p>
+                        </div>
+
+                        <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+                            Tecnología inteligente diseñada para apoyar a pacientes y complementar las labores del personal sanitario, integrando asistencia humana, monitoreo básico y logística hospitalaria en un entorno seguro.
+                        </p>
+
+                        <!-- Botones azules de navegación -->
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <a href="#nuestro-robot" class="btn-aero-blue px-6 py-3.5 text-sm sm:text-base font-semibold inline-flex items-center gap-2">
+                                <span>Conocer el robot</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="square" stroke-width="2" d="M5 12h14M13 6l6 6-6 6"/>
+                                </svg>
+                            </a>
+                            <a href="#contactanos" class="btn-aero-outline px-6 py-3.5 text-sm sm:text-base font-semibold inline-flex items-center gap-2">
+                                <span>Solicitar información</span>
+                            </a>
+                        </div>
+
+                        <!-- Indicadores clave rápidos (Bordes rectos) -->
+                        <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg">
+                            <div class="bg-white/85 border border-aeroBlue-200 p-3">
+                                <span class="block text-xs text-slate-500 uppercase font-medium">Enfoque</span>
+                                <span class="text-sm font-bold text-slate-800">Bio-Tecnología</span>
+                            </div>
+                            <div class="bg-white/85 border border-aeroBlue-200 p-3">
+                                <span class="block text-xs text-slate-500 uppercase font-medium">Asistencia</span>
+                                <span class="text-sm font-bold text-aeroBlue-600">24/7 Continua</span>
+                            </div>
+                            <div class="bg-white/85 border border-aeroGreen-200 p-3">
+                                <span class="block text-xs text-slate-500 uppercase font-medium">Sistema</span>
+                                <span class="text-sm font-bold text-aeroGreen-600">Multifunción</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha: Ilustración SVG personalizada de MAR-WARDS C1 -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-full max-w-md bg-white/80 border border-aeroBlue-200 p-4 sm:p-6 shadow-md relative">
+                            <!-- Etiqueta superior técnica -->
+                            <div class="flex justify-between items-center border-b border-aeroBlue-100 pb-2 mb-3 text-xs font-mono text-slate-500">
+                                <span>MODELO: MW-C1 // ACTIVO</span>
+                                <span class="text-aeroGreen-600 font-semibold flex items-center gap-1">
+                                    <span class="w-2 h-2 bg-aeroGreen-500 inline-block"></span> EN LÍNEA
+                                </span>
+                            </div>
+
+                            <!-- SVG Ilustración del Robot Médico MAR-WARDS C1 -->
+                            <svg class="w-full h-auto robot-float" viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración del robot médico MAR-WARDS C1">
+                                <defs>
+                                    <linearGradient id="bodyGrad" x1="100" y1="60" x2="300" y2="360" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="65%" stop-color="#e0f2fe"/>
+                                        <stop offset="100%" stop-color="#bae6fd"/>
+                                    </linearGradient>
+                                    <linearGradient id="screenGrad" x1="130" y1="85" x2="270" y2="165" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#0369a1"/>
+                                        <stop offset="100%" stop-color="#0284c7"/>
+                                    </linearGradient>
+                                    <linearGradient id="aeroAccent" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#38bdf8"/>
+                                        <stop offset="100%" stop-color="#34d399"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Elementos de fondo: Hélice orgánica / Biología y nodos digitales -->
+                                <circle cx="200" cy="210" r="155" stroke="#bae6fd" stroke-width="1.5" stroke-dasharray="6 6"/>
+                                <circle cx="200" cy="210" r="120" stroke="#a7f3d0" stroke-width="1.5"/>
+                                
+                                <!-- Hoja orgánica estilizada izquierda (Biología) -->
+                                <path d="M52 150C52 122 82 110 96 110C96 138 78 158 52 150Z" fill="#d1fae5" stroke="#34d399" stroke-width="2"/>
+                                <path d="M54 148L92 114" stroke="#10b981" stroke-width="1.5"/>
+                                
+                                <!-- Nodo digital derecha (Tecnología) -->
+                                <rect x="312" y="102" width="28" height="28" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+                                <circle cx="326" cy="116" r="5" fill="#0284c7"/>
+                                <line x1="285" y1="116" x2="312" y2="116" stroke="#38bdf8" stroke-width="2"/>
+
+                                <!-- Sombra base -->
+                                <ellipse cx="200" cy="395" rx="95" ry="12" fill="#bae6fd" opacity="0.65"/>
+
+                                <!-- Antena de comunicación hospitalaria -->
+                                <rect x="195" y="26" width="10" height="26" fill="#7dd3fc" stroke="#0284c7" stroke-width="2"/>
+                                <circle cx="200" cy="22" r="8" fill="#34d399" stroke="#059669" stroke-width="2"/>
+
+                                <!-- Cabeza / Módulo de interfaz con paciente -->
+                                <rect x="115" y="52" width="170" height="118" rx="18" fill="url(#bodyGrad)" stroke="#0284c7" stroke-width="3"/>
+                                <!-- Sensores laterales (oídos/escáneres) -->
+                                <rect x="99" y="88" width="16" height="44" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5"/>
+                                <rect x="285" y="88" width="16" height="44" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5"/>
+
+                                <!-- Pantalla digital frontal -->
+                                <rect x="130" y="68" width="140" height="86" rx="10" fill="url(#screenGrad)" stroke="#7dd3fc" stroke-width="2"/>
+                                <!-- Reflejo Frutiger Aero en pantalla -->
+                                <path d="M132 70H268V98C220 108 175 94 132 104V70Z" fill="#ffffff" opacity="0.16"/>
+
+                                <!-- Ojos amigables del robot -->
+                                <circle cx="166" cy="98" r="10" fill="#e0f2fe"/>
+                                <circle cx="168" cy="96" r="4" fill="#0284c7"/>
+                                <circle cx="234" cy="98" r="10" fill="#e0f2fe"/>
+                                <circle cx="236" cy="96" r="4" fill="#0284c7"/>
+
+                                <!-- Línea de signos vitales (ECG) en pantalla -->
+                                <polyline class="ecg-line" points="142,132 172,132 180,118 190,144 200,114 210,138 218,132 258,132" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+                                <!-- Cuello articulado -->
+                                <rect x="172" y="170" width="56" height="18" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+
+                                <!-- Cuerpo principal de MAR-WARDS C1 -->
+                                <path d="M105 188H295L280 348H120L105 188Z" fill="url(#bodyGrad)" stroke="#0284c7" stroke-width="3"/>
+
+                                <!-- Brazos de asistencia -->
+                                <rect x="76" y="202" width="26" height="88" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                                <rect x="298" y="202" width="26" height="88" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                                <!-- Detalles verdes en articulaciones -->
+                                <circle cx="89" cy="222" r="5" fill="#34d399"/>
+                                <circle cx="311" cy="222" r="5" fill="#34d399"/>
+
+                                <!-- Cruz médica y emblema en el pecho -->
+                                <rect x="186" y="202" width="28" height="28" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5"/>
+                                <path d="M197 207h6v6h6v6h-6v6h-6v-6h-6v-6h6v-6z" fill="#10b981"/>
+
+                                <!-- Compartimento / Bandeja de transporte de insumos -->
+                                <rect x="132" y="244" width="136" height="54" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                                <line x1="132" y1="268" x2="268" y2="268" stroke="#7dd3fc" stroke-width="2"/>
+                                <!-- Manija del compartimento -->
+                                <rect x="182" y="253" width="36" height="6" fill="#38bdf8"/>
+                                <text x="200" y="287" text-anchor="middle" fill="#0369a1" font-family="Inter, sans-serif" font-size="10" font-weight="700">INSUMOS MÉDICOS</text>
+
+                                <!-- Módulo inferior de limpieza complementaria y sensores -->
+                                <rect x="128" y="310" width="144" height="26" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                                <circle cx="150" cy="323" r="4" fill="#34d399"/>
+                                <circle cx="200" cy="323" r="4" fill="#0284c7"/>
+                                <circle cx="250" cy="323" r="4" fill="#34d399"/>
+
+                                <!-- Base de desplazamiento autónomo -->
+                                <rect x="114" y="348" width="172" height="32" rx="6" fill="#0284c7" stroke="#0369a1" stroke-width="2.5"/>
+                                <rect x="132" y="358" width="136" height="8" fill="#34d399"/>
+                            </svg>
+
+                            <div class="mt-2 pt-2 border-t border-aeroBlue-100 flex justify-between text-xs text-slate-600">
+                                <span>Interfaz Biomédica</span>
+                                <span class="font-semibold text-aeroBlue-700">MAR-WARDS C1</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Nota clara para abrir el archivo localmente o alojarlo para enlazarlo desde Canva -->
+                <div class="mt-10 bg-white/95 border-l-4 border-aeroBlue-600 border-t border-r border-b border-aeroBlue-200 p-4 sm:p-5 shadow-xs">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-aeroBlue-700">
+                                <span class="w-2 h-2 bg-aeroGreen-500 inline-block"></span>
+                                Guía rápida: Abrir archivo y enlazar en Canva
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                <strong>1) En tu PC o celular:</strong> haz doble clic en el archivo <code class="px-1.5 py-0.5 bg-aeroBlue-50 border border-aeroBlue-200 text-aeroBlue-700 font-mono">index.html</code> (si abre como texto, clic derecho &rarr; <em>Abrir con</em> &rarr; Chrome o Edge).
+                                <strong class="ml-1">2) Para llevar desde Canva:</strong> sube este archivo <code class="px-1.5 py-0.5 bg-aeroBlue-50 border border-aeroBlue-200 text-aeroBlue-700 font-mono">index.html</code> a un hosting gratuito (como Tiiny.host o GitHub Pages) para obtener tu enlace público, luego pégalo en un botón/texto (<em>Enlace</em>) o genera un <em>Código QR</em> en Canva.
+                            </p>
+                        </div>
+                        <a href="#nuestro-robot" class="btn-aero-outline px-4 py-2 text-xs font-semibold shrink-0 text-center">
+                            Ver funciones del robot
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             SECCIÓN 2: SOBRE NOSOTROS (¿QUÉ SOMOS?, PROBLEMA Y CLIENTES)
+             ========================================================================== -->
+        <section id="sobre-nosotros" class="py-16 md:py-24 bg-white border-b border-aeroBlue-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Encabezado de sección -->
+                <div class="max-w-3xl mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-aeroBlue-600 block mb-2">01 // Identidad y Propósito</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Sobre nosotros</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-aeroBlue-500 to-aeroGreen-400 mt-4"></div>
+                </div>
+
+                <!-- Bloques principales: ¿Qué somos? y ¿Qué problema solucionamos? -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
+                    
+                    <!-- Cuadro 1: ¿Qué somos? -->
+                    <article class="aero-panel sharp-box p-7 sm:p-8 reveal">
+                        <div class="w-12 h-12 bg-aeroBlue-100 border border-aeroBlue-300 flex items-center justify-center text-aeroBlue-600 mb-6">
+                            <!-- Icono sencillo: ADN / Tecnología médica -->
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">¿Qué somos?</h3>
+                        <p class="text-slate-600 leading-relaxed text-base">
+                            Somos un emprendimiento dedicado al desarrollo de <strong>robots inteligentes de asistencia médica</strong>, diseñados específicamente para apoyar a los pacientes y al personal sanitario mediante tecnología accesible, segura y eficiente.
+                        </p>
+                        <div class="mt-6 pt-4 border-t border-aeroBlue-100 flex items-center gap-2 text-xs font-semibold text-aeroBlue-700">
+                            <span class="w-2 h-2 bg-aeroBlue-500"></span>
+                            UNIÓN DE BIOLOGÍA, SALUD Y ROBÓTICA
+                        </div>
+                    </article>
+
+                    <!-- Cuadro 2: ¿Qué problema solucionamos? -->
+                    <article class="aero-panel sharp-box p-7 sm:p-8 reveal">
+                        <div class="w-12 h-12 bg-aeroGreen-100 border border-aeroGreen-400 flex items-center justify-center text-aeroGreen-600 mb-6">
+                            <!-- Icono sencillo: Equilibrio / Alivio de carga -->
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">¿Qué problema solucionamos?</h3>
+                        <p class="text-slate-600 leading-relaxed text-base">
+                            Buscamos ayudar a <strong>reducir la sobrecarga de trabajo del personal sanitario</strong>, facilitar tareas hospitalarias repetitivas y mejorar la organización y comunicación interna dentro de los centros de salud para una atención más oportuna.
+                        </p>
+                        <div class="mt-6 pt-4 border-t border-aeroGreen-100 flex items-center gap-2 text-xs font-semibold text-aeroGreen-600">
+                            <span class="w-2 h-2 bg-aeroGreen-500"></span>
+                            OPTIMIZACIÓN DE TIEMPOS Y BIENESTAR CLÍNICO
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Sub-bloque integrado: Nuestros Clientes -->
+                <div class="bg-aeroBlue-50/70 border border-aeroBlue-200 p-6 sm:p-8 reveal">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-900">¿A quién va dirigido nuestro proyecto?</h3>
+                            <p class="text-sm text-slate-600">MAR-WARDS C1 está diseñado para adaptarse a distintos entornos sanitarios:</p>
+                        </div>
+                        <span class="inline-block px-3 py-1 bg-white border border-aeroBlue-300 text-xs font-semibold text-aeroBlue-700 self-start md:self-auto">
+                            SECTOR SALUD
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Cliente 1 -->
+                        <div class="bg-white border border-aeroBlue-200 p-4 flex items-center gap-3.5 hover:border-aeroBlue-500 transition-colors">
+                            <div class="w-10 h-10 bg-aeroBlue-100 text-aeroBlue-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                </svg>
+                            </div>
+                            <span class="font-semibold text-sm text-slate-800">Hospitales públicos y privados</span>
+                        </div>
+
+                        <!-- Cliente 2 -->
+                        <div class="bg-white border border-aeroBlue-200 p-4 flex items-center gap-3.5 hover:border-aeroBlue-500 transition-colors">
+                            <div class="w-10 h-10 bg-aeroGreen-100 text-aeroGreen-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M12 4v16m8-8H4"/>
+                                </svg>
+                            </div>
+                            <span class="font-semibold text-sm text-slate-800">Clínicas especializadas</span>
+                        </div>
+
+                        <!-- Cliente 3 -->
+                        <div class="bg-white border border-aeroBlue-200 p-4 flex items-center gap-3.5 hover:border-aeroBlue-500 transition-colors">
+                            <div class="w-10 h-10 bg-aeroBlue-100 text-aeroBlue-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </div>
+                            <span class="font-semibold text-sm text-slate-800">Centros médicos</span>
+                        </div>
+
+                        <!-- Cliente 4 -->
+                        <div class="bg-white border border-aeroBlue-200 p-4 flex items-center gap-3.5 hover:border-aeroBlue-500 transition-colors">
+                            <div class="w-10 h-10 bg-aeroGreen-100 text-aeroGreen-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                </svg>
+                            </div>
+                            <span class="font-semibold text-sm text-slate-800">Instituciones de salud</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             SECCIÓN 3: NUESTRO ROBOT (EXPLORADOR INTERACTIVO DE MÓDULOS)
+             ========================================================================== -->
+        <section id="nuestro-robot" class="py-16 md:py-24 bg-gradient-to-b from-aeroBlue-50/60 to-white border-b border-aeroBlue-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="max-w-3xl mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-aeroBlue-600 block mb-2">02 // Arquitectura y Diseño</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Nuestro robot: MAR-WARDS C1</h2>
+                    <p class="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed">
+                        <strong>MAR-WARDS C1</strong> es un robot inteligente de asistencia hospitalaria que complementa las labores del personal médico y de enfermería. Selecciona cada módulo para conocer su funcionamiento:
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+                    
+                    <!-- Columna izquierda: Selector de Módulos del Robot -->
+                    <div class="lg:col-span-5 space-y-2.5">
+                        <button type="button" data-module="pantalla" class="hotspot-btn active w-full text-left p-4 border border-aeroBlue-300 bg-white font-semibold text-sm sm:text-base flex items-center justify-between transition-colors">
+                            <span>1. Interfaz de Orientación y Signos Vitales</span>
+                            <span class="text-xs font-mono px-2 py-0.5 bg-aeroBlue-100 text-aeroBlue-800">MOD-01</span>
+                        </button>
+
+                        <button type="button" data-module="alertas" class="hotspot-btn w-full text-left p-4 border border-aeroBlue-200 bg-white hover:bg-aeroBlue-50 font-semibold text-sm sm:text-base text-slate-800 flex items-center justify-between transition-colors">
+                            <span>2. Sistema de Monitoreo y Alertas Clínicas</span>
+                            <span class="text-xs font-mono px-2 py-0.5 bg-aeroBlue-100 text-aeroBlue-800">MOD-02</span>
+                        </button>
+
+                        <button type="button" data-module="insumos" class="hotspot-btn w-full text-left p-4 border border-aeroBlue-200 bg-white hover:bg-aeroBlue-50 font-semibold text-sm sm:text-base text-slate-800 flex items-center justify-between transition-colors">
+                            <span>3. Compartimento Seguro de Insumos</span>
+                            <span class="text-xs font-mono px-2 py-0.5 bg-aeroBlue-100 text-aeroBlue-800">MOD-03</span>
+                        </button>
+
+                        <button type="button" data-module="limpieza" class="hotspot-btn w-full text-left p-4 border border-aeroBlue-200 bg-white hover:bg-aeroBlue-50 font-semibold text-sm sm:text-base text-slate-800 flex items-center justify-between transition-colors">
+                            <span>4. Unidad de Limpieza Complementaria</span>
+                            <span class="text-xs font-mono px-2 py-0.5 bg-aeroBlue-100 text-aeroBlue-800">MOD-04</span>
+                        </button>
+
+                        <button type="button" data-module="navegacion" class="hotspot-btn w-full text-left p-4 border border-aeroBlue-200 bg-white hover:bg-aeroBlue-50 font-semibold text-sm sm:text-base text-slate-800 flex items-center justify-between transition-colors">
+                            <span>5. Base de Navegación Hospitalaria</span>
+                            <span class="text-xs font-mono px-2 py-0.5 bg-aeroBlue-100 text-aeroBlue-800">MOD-05</span>
+                        </button>
+                    </div>
+
+                    <!-- Columna derecha: Ficha técnica dinámica del módulo seleccionado -->
+                    <div class="lg:col-span-7 bg-white border border-aeroBlue-300 p-6 sm:p-8 shadow-sm">
+                        <!-- Pestañas interactivas de las 5 funciones principales de MAR-WARDS C1 -->
+                        <div class="mb-6 pb-5 border-b border-aeroBlue-100">
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+                                Explorar las 5 funciones principales del robot:
+                            </span>
+                            <div id="function-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Funciones principales de MAR-WARDS C1">
+                                <button type="button" role="tab" aria-selected="true" data-func="orientacion" class="func-tab-btn btn-aero-blue px-3 py-1.5 text-xs font-semibold">
+                                    1. Orientación
+                                </button>
+                                <button type="button" role="tab" aria-selected="false" data-func="signos" class="func-tab-btn btn-aero-outline px-3 py-1.5 text-xs font-semibold">
+                                    2. Signos vitales
+                                </button>
+                                <button type="button" role="tab" aria-selected="false" data-func="alertas" class="func-tab-btn btn-aero-outline px-3 py-1.5 text-xs font-semibold">
+                                    3. Alertas
+                                </button>
+                                <button type="button" role="tab" aria-selected="false" data-func="transporte" class="func-tab-btn btn-aero-outline px-3 py-1.5 text-xs font-semibold">
+                                    4. Insumos
+                                </button>
+                                <button type="button" role="tab" aria-selected="false" data-func="limpieza" class="func-tab-btn btn-aero-outline px-3 py-1.5 text-xs font-semibold">
+                                    5. Limpieza
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-aeroBlue-100 pb-4 mb-6">
+                            <div>
+                                <span id="module-badge" class="inline-block px-2.5 py-1 bg-aeroGreen-100 text-aeroGreen-600 text-xs font-bold uppercase tracking-wider mb-1">
+                                    INTERACCIÓN PACIENTE
+                                </span>
+                                <h3 id="module-title" class="text-2xl font-bold text-slate-900">
+                                    Interfaz de Orientación y Signos Vitales
+                                </h3>
+                            </div>
+                            <span id="module-code" class="font-mono text-sm text-aeroBlue-600 font-bold border border-aeroBlue-200 px-3 py-1 bg-aeroBlue-50">
+                                HW-SCREEN-C1
+                            </span>
+                        </div>
+
+                        <p id="module-desc" class="text-slate-600 text-base leading-relaxed mb-6">
+                            Pantalla táctil limpia y de lectura clara que permite guiar a los pacientes dentro del centro médico, responder consultas básicas de orientación y registrar datos preliminares junto con signos vitales esenciales antes de la consulta.
+                        </p>
+
+                        <!-- Especificaciones del módulo en cuadros rectos -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                            <div class="bg-aeroBlue-50/70 border border-aeroBlue-200 p-4">
+                                <span class="block text-xs font-bold text-aeroBlue-700 uppercase mb-1">Beneficio Principal</span>
+                                <p id="module-benefit" class="text-sm text-slate-700 font-medium">
+                                    Agiliza la recepción y brinda acompañamiento inmediato al paciente.
+                                </p>
+                            </div>
+                            <div class="bg-aeroGreen-50/70 border border-aeroGreen-200 p-4">
+                                <span class="block text-xs font-bold text-aeroGreen-600 uppercase mb-1">Apoyo al Personal</span>
+                                <p id="module-staff" class="text-sm text-slate-700 font-medium">
+                                    Reduce preguntas repetitivas en pasillos y recepción médica.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Barra visual de estado del subsistema -->
+                        <div class="bg-slate-50 border border-slate-200 p-4 flex items-center justify-between text-xs">
+                            <span class="font-semibold text-slate-600">Estado de integración en MAR-WARDS C1:</span>
+                            <span class="font-bold text-aeroGreen-600 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 bg-aeroGreen-500 inline-block"></span>
+                                MÓDULO INTEGRADO
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             SECCIÓN 4: FUNCIONES E INNOVACIÓN
+             ========================================================================== -->
+        <section id="funciones-innovacion" class="py-16 md:py-24 bg-white border-b border-aeroBlue-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Encabezado -->
+                <div class="max-w-3xl mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-aeroBlue-600 block mb-2">03 // Capacidades Operativas</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Funciones e innovación</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-aeroBlue-500 to-aeroGreen-400 mt-4"></div>
+                </div>
+
+                <!-- Las 5 Funciones Principales en cuadrícula ordenada -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+                    
+                    <!-- Función 1 -->
+                    <div class="aero-panel sharp-box p-6 reveal">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 bg-aeroBlue-100 border border-aeroBlue-300 text-aeroBlue-600 flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-mono font-bold text-aeroBlue-600">01</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Asistencia y orientación básica a pacientes</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Acompaña e informa a los pacientes sobre ubicaciones de consultorios, salas de espera y procedimientos básicos de atención.
+                        </p>
+                    </div>
+
+                    <!-- Función 2 -->
+                    <div class="aero-panel sharp-box p-6 reveal">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 bg-aeroGreen-100 border border-aeroGreen-300 text-aeroGreen-600 flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-mono font-bold text-aeroGreen-600">02</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Registro de información y signos vitales</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Recopila datos iniciales del paciente y facilita la medición de determinados signos vitales de forma ordenada y digital.
+                        </p>
+                    </div>
+
+                    <!-- Función 3 -->
+                    <div class="aero-panel sharp-box p-6 reveal">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 bg-aeroBlue-100 border border-aeroBlue-300 text-aeroBlue-600 flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-mono font-bold text-aeroBlue-600">03</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Comunicación de alertas al personal sanitario</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Envía notificaciones inmediatas a médicos y enfermeras ante valores fuera de rango o requerimientos de asistencia urgente.
+                        </p>
+                    </div>
+
+                    <!-- Función 4 -->
+                    <div class="aero-panel sharp-box p-6 reveal">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 bg-aeroGreen-100 border border-aeroGreen-300 text-aeroGreen-600 flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-mono font-bold text-aeroGreen-600">04</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Transporte de materiales e insumos autorizados</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Traslada suministros médicos, documentos clínicos e insumos autorizados entre farmacia, enfermería y consultorios.
+                        </p>
+                    </div>
+
+                    <!-- Función 5 -->
+                    <div class="aero-panel sharp-box p-6 reveal">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-11 h-11 bg-aeroBlue-100 border border-aeroBlue-300 text-aeroBlue-600 flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                                </svg>
+                            </div>
+                            <span class="text-xs font-mono font-bold text-aeroBlue-600">05</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">Limpieza complementaria de pequeños residuos</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Apoya en la recolección de pequeños residuos comunes en pasillos y salas, manteniendo espacios ordenados e higiénicos.
+                        </p>
+                    </div>
+
+                    <!-- Tarjeta resumen de sinergia -->
+                    <div class="bg-gradient-to-br from-aeroBlue-600 to-aeroBlue-700 text-white border border-aeroBlue-700 p-6 flex flex-col justify-between reveal">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-aeroGreen-200 block mb-2">Sistema Integral</span>
+                            <h3 class="text-xl font-bold mb-2">5 capacidades en una sola plataforma</h3>
+                            <p class="text-sm text-aeroBlue-100 leading-relaxed">
+                                Diseñado para trabajar en armonía con los protocolos hospitalarios sin interrumpir el flujo médico.
+                            </p>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-aeroBlue-500 text-xs font-semibold text-white">
+                            MAR-WARDS C1 // ASISTENCIA INTELIGENTE
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Bloque destacado: NUESTRA INNOVACIÓN + Simulador de Coordinación Hospitalaria -->
+                <div class="bg-gradient-to-r from-aeroBlue-50 via-white to-aeroGreen-50 border-2 border-aeroBlue-300 p-6 sm:p-10 reveal">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        
+                        <div class="lg:col-span-6 space-y-4">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 bg-aeroGreen-100 border border-aeroGreen-400 text-aeroGreen-600 text-xs font-bold uppercase">
+                                Nuestra Innovación
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl font-bold text-slate-900">
+                                Integración multifunción y coordinación inteligente por áreas
+                            </h3>
+                            <p class="text-slate-600 leading-relaxed">
+                                A diferencia de dispositivos limitados a una sola tarea, integramos diferentes funciones de asistencia médica en un solo robot, combinando <strong>apoyo a pacientes, monitoreo y asistencia logística</strong>.
+                            </p>
+                            <p class="text-slate-600 leading-relaxed">
+                                Además, contemplamos la <strong>coordinación simultánea de varios robots MAR-WARDS C1</strong> dentro de diferentes áreas hospitalarias para responder de manera organizada según la demanda de cada sector.
+                            </p>
+                        </div>
+
+                        <!-- Simulación interactiva de coordinación de robots por áreas hospitalarias -->
+                        <div class="lg:col-span-6 bg-white border border-aeroBlue-200 p-5 sm:p-6 shadow-xs">
+                            <div class="flex items-center justify-between border-b border-aeroBlue-100 pb-3 mb-4">
+                                <span class="text-xs font-bold uppercase text-slate-700">Coordinador de Áreas Hospitalarias</span>
+                                <span class="text-xs font-mono text-aeroGreen-600 font-semibold">RED HOSPITALARIA</span>
+                            </div>
+
+                            <p class="text-xs text-slate-500 mb-3">Selecciona un área hospitalaria para previsualizar la coordinación de unidades MAR-WARDS C1:</p>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+                                <button type="button" data-area="urgencias" class="area-btn btn-aero-blue py-2 px-2 text-xs font-semibold text-center">
+                                    Urgencias
+                                </button>
+                                <button type="button" data-area="farmacia" class="area-btn btn-aero-outline py-2 px-2 text-xs font-semibold text-center">
+                                    Farmacia
+                                </button>
+                                <button type="button" data-area="hospitalizacion" class="area-btn btn-aero-outline py-2 px-2 text-xs font-semibold text-center">
+                                    Hospitalización
+                                </button>
+                                <button type="button" data-area="consulta" class="area-btn btn-aero-outline py-2 px-2 text-xs font-semibold text-center">
+                                    Consulta Externa
+                                </button>
+                            </div>
+
+                            <!-- Panel de respuesta de coordinación -->
+                            <div class="bg-aeroBlue-50/70 border border-aeroBlue-200 p-4 space-y-2.5">
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="font-bold text-aeroBlue-700" id="sim-unit">UNIDAD C1-01 ASIGNADA</span>
+                                    <span class="font-mono text-aeroGreen-600 font-bold" id="sim-status">PRIORIDAD ALTA</span>
+                                </div>
+                                <p id="sim-action" class="text-sm text-slate-700 font-medium">
+                                    Apoyo en triaje inicial: registro rápido de signos vitales y envío de alerta prioritaria al personal de turno.
+                                </p>
+                                <div class="pt-2 border-t border-aeroBlue-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <span class="text-slate-600">Flota sincronizada: <strong id="sim-fleet" class="text-slate-900">4 robots activos en red</strong></span>
+                                    <span id="sim-sync" class="font-semibold text-aeroBlue-700">Enlace: Triaje &rarr; Enfermería</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             SECCIÓN 5: CONTÁCTANOS
+             ========================================================================== -->
+        <section id="contactanos" class="py-16 md:py-24 aero-hero-bg bio-tech-grid">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    
+                    <!-- Información de contacto -->
+                    <div class="lg:col-span-5 space-y-6 reveal">
+                        <span class="text-xs font-bold uppercase tracking-widest text-aeroBlue-600 block">04 // Comunicación Directa</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">Contáctanos</h2>
+                        <p class="text-slate-600 text-base leading-relaxed">
+                            ¿Representas a un hospital, clínica, centro médico o institución educativa interesada en conocer más sobre <strong>MAR-WARDS C1</strong>? Escríbenos y te brindaremos información detallada sobre nuestro proyecto.
+                        </p>
+
+                        <div class="space-y-4 pt-2">
+                            <div class="bg-white/90 border border-aeroBlue-200 p-4 flex items-start gap-3.5">
+                                <div class="w-9 h-9 bg-aeroBlue-100 text-aeroBlue-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="block text-xs font-bold uppercase text-slate-500">Correo del proyecto</span>
+                                    <span class="text-sm font-semibold text-slate-900">contacto@marwards-c1.edu</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/90 border border-aeroGreen-200 p-4 flex items-start gap-3.5">
+                                <div class="w-9 h-9 bg-aeroGreen-100 text-aeroGreen-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="block text-xs font-bold uppercase text-slate-500">Compromiso</span>
+                                    <span class="text-sm font-semibold text-slate-900">«Cuidado en cada lado, bienestar asegurado»</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de contacto con bordes rectos -->
+                    <div class="lg:col-span-7 bg-white border border-aeroBlue-300 p-6 sm:p-8 shadow-sm reveal">
+                        <form id="contact-form" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="nombre" class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Nombre completo *</label>
+                                    <input type="text" id="nombre" name="nombre" required placeholder="Ej. Dra. Ana Mendoza" class="w-full px-3.5 py-2.5 bg-aeroBlue-50/40 border border-aeroBlue-200 text-slate-900 text-sm focus:outline-none focus:border-aeroBlue-600 focus:bg-white transition-colors">
+                                </div>
+                                <div>
+                                    <label for="institucion" class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Institución o centro de salud *</label>
+                                    <input type="text" id="institucion" name="institucion" required placeholder="Ej. Clínica San Rafael" class="w-full px-3.5 py-2.5 bg-aeroBlue-50/40 border border-aeroBlue-200 text-slate-900 text-sm focus:outline-none focus:border-aeroBlue-600 focus:bg-white transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="correo" class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Correo electrónico *</label>
+                                    <input type="email" id="correo" name="correo" required placeholder="correo@institucion.com" class="w-full px-3.5 py-2.5 bg-aeroBlue-50/40 border border-aeroBlue-200 text-slate-900 text-sm focus:outline-none focus:border-aeroBlue-600 focus:bg-white transition-colors">
+                                </div>
+                                <div>
+                                    <label for="interes" class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Área de interés</label>
+                                    <select id="interes" name="interes" class="w-full px-3.5 py-2.5 bg-aeroBlue-50/40 border border-aeroBlue-200 text-slate-900 text-sm focus:outline-none focus:border-aeroBlue-600 focus:bg-white transition-colors">
+                                        <option value="Información general del robot">Información general del robot</option>
+                                        <option value="Implementación en hospital o clínica">Implementación en hospital o clínica</option>
+                                        <option value="Coordinación de múltiples robots">Coordinación de múltiples robots</option>
+                                        <option value="Demostración del proyecto escolar">Demostración del proyecto escolar</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="mensaje" class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Mensaje *</label>
+                                <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos cómo podemos apoyar a tu institución..." class="w-full px-3.5 py-2.5 bg-aeroBlue-50/40 border border-aeroBlue-200 text-slate-900 text-sm focus:outline-none focus:border-aeroBlue-600 focus:bg-white transition-colors"></textarea>
+                            </div>
+
+                            <!-- Mensaje de validación / confirmación sin usar alert() -->
+                            <div id="form-feedback" class="hidden p-4 border text-sm font-medium" role="status"></div>
+
+                            <button type="submit" class="btn-aero-blue w-full sm:w-auto px-8 py-3.5 text-sm font-semibold inline-flex items-center justify-center gap-2">
+                                <span>Enviar mensaje</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================================================
+         PIE DE PÁGINA (FOOTER)
+         ========================================================================== -->
+    <footer class="bg-slate-900 text-slate-300 border-t-4 border-aeroBlue-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-slate-800">
+                <div>
+                    <span class="font-bold text-xl text-white tracking-tight">MAR-WARDS <span class="text-aeroBlue-400">C1</span></span>
+                    <p class="text-sm text-aeroGreen-400 mt-1">«Cuidado en cada lado, bienestar asegurado»</p>
+                </div>
+                <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                    <a href="#inicio" class="hover:text-aeroBlue-400 transition-colors">Inicio</a>
+                    <a href="#sobre-nosotros" class="hover:text-aeroBlue-400 transition-colors">Sobre nosotros</a>
+                    <a href="#nuestro-robot" class="hover:text-aeroBlue-400 transition-colors">Nuestro robot</a>
+                    <a href="#funciones-innovacion" class="hover:text-aeroBlue-400 transition-colors">Funciones e innovación</a>
+                    <a href="#contactanos" class="hover:text-aeroBlue-400 transition-colors">Contáctanos</a>
+                </nav>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-2">
+                <p>&copy; 2026 MAR-WARDS C1. Proyecto de Emprendimiento Escolar en Robótica Médica.</p>
+                <p>Tecnología y Biología al servicio del bienestar humano.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         JAVASCRIPT: INTERACTIVIDAD, NAVEGACIÓN Y SIMULACIONES
+         ========================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. MENÚ MÓVIL RESPONSIVO
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-menu-open');
+            const iconClose = document.getElementById('icon-menu-close');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                iconOpen.classList.toggle('hidden', !isHidden);
+                iconClose.classList.toggle('hidden', isHidden);
+                mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+            // Cerrar menú móvil al hacer clic en cualquier enlace
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+
+            // 2. EXPLORADOR INTERACTIVO DE MÓDULOS DE MAR-WARDS C1 (SECCIÓN 3)
+            const robotModulesData = {
+                pantalla: {
+                    badge: 'INTERACCIÓN PACIENTE',
+                    title: 'Interfaz de Orientación y Signos Vitales',
+                    code: 'HW-SCREEN-C1',
+                    desc: 'Pantalla táctil limpia y de lectura clara que permite guiar a los pacientes dentro del centro médico, responder consultas básicas de orientación y registrar datos preliminares junto con signos vitales esenciales antes de la consulta.',
+                    benefit: 'Agiliza la recepción y brinda acompañamiento inmediato al paciente.',
+                    staff: 'Reduce preguntas repetitivas en pasillos y recepción médica.'
+                },
+                alertas: {
+                    badge: 'SEGURIDAD CLÍNICA',
+                    title: 'Sistema de Monitoreo y Alertas Clínicas',
+                    code: 'NET-ALERT-C1',
+                    desc: 'Módulo de comunicación conectado con la estación de enfermería y médicos de turno para reportar novedades, anomalías en signos vitales básicos o solicitudes de ayuda de los pacientes.',
+                    benefit: 'Respuesta rápida ante situaciones que requieren atención prioritaria.',
+                    staff: 'Mejora la coordinación y comunicación interna del equipo sanitario.'
+                },
+                insumos: {
+                    badge: 'LOGÍSTICA HOSPITALARIA',
+                    title: 'Compartimento Seguro de Insumos',
+                    code: 'LOG-BOX-C1',
+                    desc: 'Espacio cerrado y organizado para transportar materiales médicos, medicamentos autorizados y documentación interna entre distintas áreas del hospital o clínica.',
+                    benefit: 'Asegura entregas puntuales y limpias sin extravíos.',
+                    staff: 'Evita desplazamientos innecesarios del personal de enfermería.'
+                },
+                limpieza: {
+                    badge: 'HIGIENE Y ORDEN',
+                    title: 'Unidad de Limpieza Complementaria',
+                    code: 'CLN-UNIT-C1',
+                    desc: 'Sistema auxiliar integrado en la base que permite recoger pequeños residuos comunes durante sus recorridos habituales por pasillos y zonas de espera.',
+                    benefit: 'Mantiene los espacios hospitalarios más limpios y agradables.',
+                    staff: 'Complementa las labores de mantenimiento cotidiano sin interferir.'
+                },
+                navegacion: {
+                    badge: 'MOVILIDAD INTELIGENTE',
+                    title: 'Base de Navegación Hospitalaria',
+                    code: 'NAV-CORE-C1',
+                    desc: 'Plataforma de desplazamiento suave con sensores de proximidad para transitar de forma segura alrededor de pacientes, camillas y personal médico.',
+                    benefit: 'Desplazamiento silencioso, estable y seguro en cada lado del centro.',
+                    staff: 'Permite operar en múltiples áreas sin supervisión constante.'
+                }
+            };
+
+            const moduleButtons = document.querySelectorAll('.hotspot-btn');
+            const elBadge = document.getElementById('module-badge');
+            const elTitle = document.getElementById('module-title');
+            const elCode = document.getElementById('module-code');
+            const elDesc = document.getElementById('module-desc');
+            const elBenefit = document.getElementById('module-benefit');
+            const elStaff = document.getElementById('module-staff');
+
+            moduleButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Actualizar estilos activos en botones
+                    moduleButtons.forEach(b => {
+                        b.classList.remove('active');
+                        b.classList.add('text-slate-800', 'border-aeroBlue-200');
+                    });
+                    btn.classList.add('active');
+                    btn.classList.remove('text-slate-800', 'border-aeroBlue-200');
+
+                    // Cargar datos del módulo
+                    const key = btn.getAttribute('data-module');
+                    const info = robotModulesData[key];
+                    if (info) {
+                        elBadge.textContent = info.badge;
+                        elTitle.textContent = info.title;
+                        elCode.textContent = info.code;
+                        elDesc.textContent = info.desc;
+                        elBenefit.textContent = info.benefit;
+                        elStaff.textContent = info.staff;
+                    }
+                });
+            });
+
+            // Pestañas interactivas de las 5 funciones principales en "Nuestro robot"
+            const fiveFunctionsData = {
+                orientacion: {
+                    badge: 'FUNCIÓN 01 // PACIENTES',
+                    title: 'Asistencia y orientación básica a pacientes',
+                    code: 'FN-ORIENT-C1',
+                    desc: 'Brinda guía clara e información básica a pacientes y visitantes sobre rutas hacia consultorios, áreas de espera y pasos iniciales dentro del centro de salud.',
+                    benefit: 'Reduce la desorientación y mejora la experiencia de llegada del paciente.',
+                    staff: 'Libera al personal de recepción y enfermería de indicaciones básicas repetitivas.'
+                },
+                signos: {
+                    badge: 'FUNCIÓN 02 // REGISTRO CLÍNICO',
+                    title: 'Registro de información y determinados signos vitales',
+                    code: 'FN-VITALS-C1',
+                    desc: 'Facilita el registro ordenado de información inicial y la toma de determinados signos vitales de apoyo, organizando los datos para su revisión profesional.',
+                    benefit: 'Ordena la información preliminar antes de la evaluación médica.',
+                    staff: 'Ahorra tiempo en el registro rutinario de datos básicos.'
+                },
+                alertas: {
+                    badge: 'FUNCIÓN 03 // COMUNICACIÓN',
+                    title: 'Comunicación de posibles alertas al personal sanitario',
+                    code: 'FN-ALERT-C1',
+                    desc: 'Notifica de forma ágil al equipo médico y de enfermería ante posibles alertas detectadas o solicitudes de apoyo que requieran atención oportuna.',
+                    benefit: 'Favorece una reacción más rápida ante novedades en el área.',
+                    staff: 'Fortalece la comunicación interna sin depender solo de recorridos manuales.'
+                },
+                transporte: {
+                    badge: 'FUNCIÓN 04 // LOGÍSTICA',
+                    title: 'Transporte de materiales e insumos autorizados',
+                    code: 'FN-SUPPLY-C1',
+                    desc: 'Traslada materiales, documentos y suministros autorizados de forma segura y controlada entre distintas áreas hospitalarias.',
+                    benefit: 'Mantiene el flujo constante de insumos autorizados donde se necesitan.',
+                    staff: 'Reduce traslados internos del personal sanitario en tareas logísticas.'
+                },
+                limpieza: {
+                    badge: 'FUNCIÓN 05 // HIGIENE',
+                    title: 'Limpieza complementaria de pequeños residuos comunes',
+                    code: 'FN-CLEAN-C1',
+                    desc: 'Realiza limpieza complementaria recogiendo pequeños residuos comunes en pasillos y zonas habilitadas, apoyando el orden cotidiano del entorno.',
+                    benefit: 'Contribuye a mantener pasillos y salas más limpios y agradables.',
+                    staff: 'Apoya las rutinas de mantenimiento sin sustituir los protocolos especializados.'
+                }
+            };
+
+            const funcTabButtons = document.querySelectorAll('.func-tab-btn');
+            funcTabButtons.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    funcTabButtons.forEach(t => {
+                        t.classList.remove('btn-aero-blue');
+                        t.classList.add('btn-aero-outline');
+                        t.setAttribute('aria-selected', 'false');
+                    });
+                    tab.classList.remove('btn-aero-outline');
+                    tab.classList.add('btn-aero-blue');
+                    tab.setAttribute('aria-selected', 'true');
+
+                    // Quitar estado activo de los botones laterales al seleccionar una pestaña de función
+                    moduleButtons.forEach(b => {
+                        b.classList.remove('active');
+                        b.classList.add('text-slate-800', 'border-aeroBlue-200');
+                    });
+
+                    const fnKey = tab.getAttribute('data-func');
+                    const fnInfo = fiveFunctionsData[fnKey];
+                    if (fnInfo) {
+                        elBadge.textContent = fnInfo.badge;
+                        elTitle.textContent = fnInfo.title;
+                        elCode.textContent = fnInfo.code;
+                        elDesc.textContent = fnInfo.desc;
+                        elBenefit.textContent = fnInfo.benefit;
+                        elStaff.textContent = fnInfo.staff;
+                    }
+                });
+            });
+
+            // 3. SIMULADOR DE COORDINACIÓN DE FLOTA POR ÁREAS (SECCIÓN 4)
+            const areasData = {
+                urgencias: {
+                    unit: 'UNIDAD C1-01 ASIGNADA',
+                    status: 'PRIORIDAD ALTA',
+                    action: 'Apoyo en triaje inicial: registro rápido de signos vitales y envío de alerta prioritaria al personal de turno.',
+                    fleet: '4 robots activos en red',
+                    sync: 'Enlace: Triaje → Enfermería'
+                },
+                farmacia: {
+                    unit: 'UNIDAD C1-02 ASIGNADA',
+                    status: 'TRANSPORTE ACTIVO',
+                    action: 'Traslado seguro de insumos médicos autorizados desde farmacia central hacia estación de enfermería.',
+                    fleet: '4 robots activos en red',
+                    sync: 'Enlace: Farmacia → Salas'
+                },
+                hospitalizacion: {
+                    unit: 'UNIDAD C1-03 ASIGNADA',
+                    status: 'RONDA PREVENTIVA',
+                    action: 'Orientación a familiares, asistencia básica en pasillos y limpieza complementaria de pequeños residuos comunes.',
+                    fleet: '4 robots activos en red',
+                    sync: 'Enlace: Pabellón → Estación Central'
+                },
+                consulta: {
+                    unit: 'UNIDAD C1-04 ASIGNADA',
+                    status: 'ORIENTACIÓN ACTIVA',
+                    action: 'Guía a pacientes hacia consultorios asignados, registro de información básica y comunicación de avisos al área.',
+                    fleet: '4 robots activos en red',
+                    sync: 'Enlace: Recepción → Consultorios'
+                }
+            };
+
+            const areaButtons = document.querySelectorAll('.area-btn');
+            const simUnit = document.getElementById('sim-unit');
+            const simStatus = document.getElementById('sim-status');
+            const simAction = document.getElementById('sim-action');
+            const simFleet = document.getElementById('sim-fleet');
+            const simSync = document.getElementById('sim-sync');
+
+            areaButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    areaButtons.forEach(b => {
+                        b.classList.remove('btn-aero-blue');
+                        b.classList.add('btn-aero-outline');
+                    });
+                    btn.classList.remove('btn-aero-outline');
+                    btn.classList.add('btn-aero-blue');
+
+                    const areaKey = btn.getAttribute('data-area');
+                    const areaInfo = areasData[areaKey];
+                    if (areaInfo) {
+                        simUnit.textContent = areaInfo.unit;
+                        simStatus.textContent = areaInfo.status;
+                        simAction.textContent = areaInfo.action;
+                        simFleet.textContent = areaInfo.fleet;
+                        simSync.textContent = areaInfo.sync;
+                    }
+                });
+            });
+
+            // 4. VALIDACIÓN Y ENVÍO DEL FORMULARIO DE CONTACTO (SECCIÓN 5)
+            const contactForm = document.getElementById('contact-form');
+            const formFeedback = document.getElementById('form-feedback');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const nombre = document.getElementById('nombre').value.trim();
+                const institucion = document.getElementById('institucion').value.trim();
+                const correo = document.getElementById('correo').value.trim();
+                const mensaje = document.getElementById('mensaje').value.trim();
+
+                // Validación limpia
+                if (!nombre || !institucion || !correo || !mensaje) {
+                    formFeedback.className = 'p-4 border border-amber-400 bg-amber-50 text-amber-800 text-sm font-medium block';
+                    formFeedback.textContent = 'Por favor, completa todos los campos obligatorios marcados con (*).';
+                    return;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(correo)) {
+                    formFeedback.className = 'p-4 border border-amber-400 bg-amber-50 text-amber-800 text-sm font-medium block';
+                    formFeedback.textContent = 'Por favor, ingresa un correo electrónico válido.';
+                    return;
+                }
+
+                // Confirmación exitosa en cuadro de borde recto
+                formFeedback.className = 'p-4 border border-aeroGreen-500 bg-aeroGreen-50 text-aeroGreen-600 text-sm font-semibold block';
+                formFeedback.textContent = `¡Gracias, ${nombre}! Hemos recibido la consulta de ${institucion}. El equipo de MAR-WARDS C1 se pondrá en contacto contigo pronto.`;
+                contactForm.reset();
+            });
+
+            // 5. ANIMACIONES SUAVES AL HACER SCROLL (IntersectionObserver) Y NAVEGACIÓN ACTIVA
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Resaltar enlace activo en el menú superior según la sección visible
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let currentSection = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 110;
+                    if (window.scrollY >= sectionTop) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active', 'text-aeroBlue-600');
+                    if (link.getAttribute('href') === `#${currentSection}`) {
+                        link.classList.add('active', 'text-aeroBlue-600');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
